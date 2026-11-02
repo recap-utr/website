@@ -1,18 +1,19 @@
 on:
   push:
-    branches:
-      - main
-      - beta
+    branches: [main]
+  pull_request:
 jobs:
-  release:
+  ci:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       packages: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: DeterminateSystems/nix-installer-action@v6
-      - uses: DeterminateSystems/magic-nix-cache-action@v2
-      - run: nix run .#docker-manifest --impure
+      - uses: actions/checkout@v7
+      - uses: DeterminateSystems/nix-installer-action@v23
+      - uses: DeterminateSystems/magic-nix-cache-action@v15
+      - run: nix flake check --print-build-logs
+      - if: github.event_name == 'push'
+        run: nix run --impure .#docker-manifest
         env:
           GH_TOKEN: ${{ github.token }}
