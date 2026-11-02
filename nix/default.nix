@@ -29,11 +29,8 @@
         };
       };
       legacyPackages.docker-manifest = inputs.flocken.legacyPackages.${system}.mkDockerManifest {
-        github = {
-          enable = true;
-          token = "$GH_TOKEN";
-        };
-        imageStreams = with self.packages; [ x86_64-linux.docker ];
+        github.enable = true;
+        images = with self.packages; [ x86_64-linux.docker ];
       };
       treefmt = {
         projectRootFile = "flake.nix";
