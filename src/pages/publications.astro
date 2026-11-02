@@ -1,0 +1,41 @@
+---
+import { basename } from "node:path";
+import StarlightPage from "@astrojs/starlight/components/StarlightPage.astro";
+import { getCollection } from "astro:content";
+import Citation from "@/components/Citation.astro";
+
+// PDFs are emitted as hashed assets, keyed by citation key.
+const pdfs = import.meta.glob<string>("/src/assets/publications/*.pdf", {
+  eager: true,
+  import: "default",
+});
+const fileUrls = Object.fromEntries(
+  Object.entries(pdfs).map(([path, url]) => [basename(path, ".pdf"), url]),
+);
+
+const publications = await getCollection("publications");
+const years = [
+  ...Map.groupBy(
+    publications.toSorted((a, b) => a.data.title.localeCompare(b.data.title)),
+    (pub) => String(pub.data.issued["date-parts"][0][0]),
+  ),
+].toSorted(([a], [b]) => Number(b) - Number(a));
+---
+
+<StarlightPage
+  frontmatter={{
+    title: "Publications",
+    description: "List of the most important publications created as part of the ReCAP project.",
+  }}
+>
+  {
+    years.map(([year, pubs]) => (
+      <>
+        <h2>{year}</h2>
+        {pubs.map((pub) => (
+          <Citation data={pub.data} fileUrl={fileUrls[pub.id]} />
+        ))}
+      </>
+    ))
+  }
+</StarlightPage>

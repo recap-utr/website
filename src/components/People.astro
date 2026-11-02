@@ -1,0 +1,59 @@
+---
+import { Image } from "astro:assets";
+import { type Person, type PersonId, people } from "@/data/people";
+
+interface Props {
+  ids: PersonId[];
+}
+
+const { ids } = Astro.props;
+const entries: Person[] = ids.map((id) => people[id]);
+---
+
+<div class="not-content grid">
+  {
+    entries.map(({ name, avatar, email, affiliation }) => (
+      <div class="person">
+        <Image src={avatar} alt={name} width={96} height={96} densities={[1, 2]} />
+        <div>
+          <p class="name">{name}</p>
+          {affiliation && <p>{affiliation}</p>}
+          {email && <a href={`mailto:${email}`}>{email}</a>}
+        </div>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .grid {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  }
+
+  .person {
+    align-items: center;
+    background: var(--sl-color-gray-6);
+    border-radius: 0.75rem;
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+  }
+
+  img {
+    border-radius: 50%;
+    flex-shrink: 0;
+    object-fit: cover;
+  }
+
+  .name {
+    color: var(--sl-color-white);
+    font-weight: 600;
+  }
+
+  a {
+    color: var(--sl-color-text-accent);
+    overflow-wrap: anywhere;
+  }
+</style>

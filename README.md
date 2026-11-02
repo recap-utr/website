@@ -1,1 +1,1 @@
-# Website of ReCAP at Trier University
+# ReCAP Website

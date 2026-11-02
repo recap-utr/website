@@ -1,0 +1,92 @@
+---
+interface Paper {
+  authors: string[];
+  title: string;
+  paper: string;
+  slides?: string;
+}
+
+interface Slot {
+  start: string;
+  end: string;
+  title: string;
+  href?: string;
+  papers?: Paper[];
+  minor?: boolean;
+}
+
+interface Props {
+  slots: Slot[];
+}
+
+const { slots } = Astro.props;
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Time</th>
+      <th>Event</th>
+    </tr>
+  </thead>
+  <tbody>
+    {
+      slots.map(({ start, end, title, href, papers, minor }) => (
+        <tr class:list={{ minor }}>
+          <td class="time">
+            {start}–{end}
+          </td>
+          <td>
+            <span class="title">{href ? <a href={href}>{title}</a> : title}</span>
+            {papers && (
+              <ul>
+                {papers.map(({ authors, title, paper, slides }) => (
+                  <li>
+                    <em>{title}</em>
+                    <br />
+                    {authors.join(", ")}
+                    <br />
+                    <a href={paper}>Paper</a>
+                    {slides && (
+                      <>
+                        {" · "}
+                        <a href={slides}>Slides</a>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </td>
+        </tr>
+      ))
+    }
+  </tbody>
+</table>
+
+<style>
+  td {
+    vertical-align: top;
+  }
+
+  .time {
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .title {
+    font-weight: 600;
+  }
+
+  .minor {
+    color: var(--sl-color-gray-3);
+  }
+
+  .minor .title {
+    font-weight: normal;
+  }
+
+  li {
+    font-size: var(--sl-text-sm);
+  }
+</style>

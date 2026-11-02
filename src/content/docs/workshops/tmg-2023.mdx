@@ -1,0 +1,193 @@
+---
+title: Workshop on Text Mining and Generation (TMG) @ ICCBR 2023
+description: One-day workshop at ICCBR 2023 concerned with transforming text data between structured and unstructured representations.
+sidebar:
+  label: TMG 2023
+  order: 1
+---
+
+import People from "@/components/People.astro";
+import Schedule from "@/components/Schedule.astro";
+import WorkshopFacts from "@/components/WorkshopFacts.astro";
+
+<WorkshopFacts
+  date={{ value: "July 17, 2023", detail: "Full-day" }}
+  location={{ value: "Aberdeen", detail: "Scotland" }}
+  conference={{ value: "ICCBR 2023", href: "https://www.iccbr2023.org" }}
+  proceedings={{ value: "CEUR-WS", detail: "Vol. 3438", href: "https://ceur-ws.org/Vol-3438" }}
+/>
+
+Digital text data is produced across different sources such as social media.
+Simultaneously, very often only structured data is available.
+Within CBR, cases of the former are usually handled by using methods of Textual CBR, while Process-Oriented CBR addresses on the latter type of data.
+By leveraging their generic research origins, i.e., text mining and text generation approaches, we aim to diminish this gap.
+The target of _text mining_ is to extract (useful) structured information from unstructured text.
+In contrast, _text generation_ attempts to (automatically) create text from structured information or distributed knowledge.
+The goal of the TMG workshop is to bring these two perspectives together by eliciting research paper submissions that aim for applying text mining and generation approach in the context of CBR.
+We welcome any submission from any domain aiming to contribute to to close this gap.
+
+<details>
+<summary>Learn more about the impact of TMG for CBR…</summary>
+
+Text mining (TM) and text generation (TG) are beneficial for most if not all stages of the classical R4-cycle:
+During _retrieval_, TG can be employed to synthesize a structural representation, making it possible to utilize fine-grained similarity measures, whereas TM may be applied to add an efficient pre-filtering phase based on state-of-the-art natural language processing (NLP) techniques like contextualized embeddings.
+Performing correct adaptations as part of the _reuse_ step is often challenging due to large amount of domain knowledge needed.
+TM/TG can assist here by translating between structured information geared towards computers and natural language that is easily understandable by humans, making knowledge acquisition simpler and more scalable.
+The _revision_ step is often necessary to identify potential faulty cases resulting from ill-implemented solutions but also trend-shifts.
+Providing domains expert with meta information in form of explanations is crucial to secure the utility of systems and their case bases.
+In fact, Explainable CBR (XCBR) is getting increased interest from the CBR community.
+The generation of explanations has become an important tool against the increasing complexity of black-box models.
+TM can be utilized to identify irregular trends in the data, model, or the outputs, while TG can supplement the creation of explanations which in turn facilities informed actions by humans.
+
+</details>
+
+## Workshop Schedule and Accepted Papers
+
+The TMG workshop will be held together with the [BEAR workshop](https://bear.wi2.uni-trier.de/).
+Each accepted paper will have 15–20 minutes for presentation and 10 minutes for discussion.
+
+<Schedule
+  slots={[
+    { start: "11:30", end: "11:40", title: "Opening" },
+    {
+      start: "11:40",
+      end: "13:00",
+      title: "Keynote by Prof. Dr. Chris Reed with discussion",
+      href: "#keynote-by-prof-dr-chris-reed",
+    },
+    { start: "13:00", end: "14:00", title: "Lunch break", minor: true },
+    {
+      start: "14:00",
+      end: "15:30",
+      title: "Session 1: BEAR papers",
+      href: "https://ceur-ws.org/Vol-3438/xbearpreface.pdf",
+      papers: [
+        {
+          authors: [
+            "Florian Brand",
+            "Katharina Lott",
+            "Lukas Malburg",
+            "Maximilian Hoffmann",
+            "Ralph Bergmann",
+          ],
+          title: "Using Deep Reinforcement Learning for the Adaptation of Semantic Workflows",
+          paper: "https://ceur-ws.org/Vol-3438/paper_05.pdf",
+        },
+        {
+          authors: ["Lukas Malburg", "Alexander Schultheis", "Ralph Bergmann"],
+          title:
+            "Modeling and Using Complex IoT Time Series Data in Case-Based Reasoning: From Application Scenarios to Implementations",
+          paper: "https://ceur-ws.org/Vol-3438/paper_07.pdf",
+        },
+        {
+          authors: ["Joseph Kendall-Morwick"],
+          title: "Working with Ambiguous Case Representations",
+          paper: "https://ceur-ws.org/Vol-3438/paper_06.pdf",
+        },
+      ],
+    },
+    { start: "15:30", end: "16:00", title: "Coffee break", minor: true },
+    {
+      start: "16:00",
+      end: "17:30",
+      title: "Session 2: TMG papers",
+      href: "https://ceur-ws.org/Vol-3438/xtmgpreface.pdf",
+      papers: [
+        {
+          authors: ["Markus Nilles", "Lorik Dumani", "Björn Metzler", "Ralf Schenkel"],
+          title: "Trust me, I am an Expert: Predicting the Credibility of Experts for Statements",
+          paper: "https://ceur-ws.org/Vol-3438/paper_09.pdf",
+        },
+        {
+          authors: ["Marcel Lamott", "Jörn Hees", "Adrian Ulges"],
+          title: "Knowledge Base Question Answering by Transformer-Based Graph Pattern Scoring",
+          paper: "https://ceur-ws.org/Vol-3438/paper_08.pdf",
+        },
+        {
+          authors: ["Mircea-Luchian Pojoni", "Lorik Dumani", "Ralf Schenkel"],
+          title: "Argument-Mining from Podcasts Using ChatGPT",
+          paper: "https://ceur-ws.org/Vol-3438/paper_10.pdf",
+        },
+      ],
+    },
+    {
+      start: "17:30",
+      end: "18:00",
+      title: "Invited talk",
+      papers: [
+        {
+          authors: ["Zonglin Yang", "Xinya Du", "Erik Cambria", "Claire Cardie"],
+          title: "End-to-end Case-Based Reasoning for Commonsense Knowledge Base Completion",
+          paper: "https://aclanthology.org/2023.eacl-main.255.pdf",
+        },
+      ],
+    },
+  ]}
+/>
+
+## Keynote by Prof. Dr. Chris Reed
+
+<People ids={["reed"]} />
+
+Chris Reed is Professor of Computer Science and Philosophy at the University of Dundee in Scotland, where he heads the [Centre for Argument Technology](https://www.arg.tech).
+Chris has been working at the overlap between argumentation theory and artificial intelligence for two decades and specialises in the theory, practice and commercialisation of argument technology.
+He has won over £6.5m of funding from government, charity and commercial sources, has over 200 peer-reviewed papers in the area including five books, and has served as a director of several technology companies.
+
+## Important Dates
+
+All dates are calculated at 11:59 pm UTC.
+
+| Date              | Description        |
+| ----------------- | ------------------ |
+| ~~June 2, 2023~~  | Paper submission   |
+| ~~June 16, 2023~~ | Paper notification |
+| ~~June 26, 2023~~ | Camera-ready copy  |
+| July 17, 2023     | Workshop date      |
+
+## Call for Papers
+
+We welcome any submissions that deal with transforming the representation of data between structured and unstructured formats in the context of CBR-based systems: (applied) research papers, theoretical papers, user studies or prospective papers.
+Topics include, but are not limited to, the following:
+
+- Text mining for argumentation.
+- Case-based knowledge representation of text.
+- Similarity-based retrieval and ranking.
+- Informed similarity measures for structured text.
+- Generating descriptions for graph-based argument case representations.
+- Generating case-based explanations for retrieval.
+- Methods for Explainable CBR.
+- Ethical aspects of AI for text generation (e.g., mitigating bias or misinformation).
+- Integration of background knowledge and machine learning.
+- CBR and knowledge graphs.
+- Graph-to-text generation with knowledge graphs.
+- Knowledge graph refinement, particularly featuring text-based signals.
+- Snippet generation for search results.
+- CBR for Deep Learning with Text.
+
+### Submission Information
+
+The submission of the papers should be in accordance to the CEUR-WS style and have to be submitted via EasyChair.
+Please select the track **W4 - Text Mining and Generation**.
+Authors can submit the following types of papers:
+
+- Full Paper (10–16 pages, including references)
+- Short Paper (5–9 pages, including references)
+
+At least one author of each accepted paper must register for the workshop and present the contribution.
+
+## Organizing Committee
+
+<People ids={["lenz", "dumani", "sahitaj", "robinson"]} />
+
+## Program Committee
+
+- Alexander Bondarenko (Jena University)
+- Wei-Fan Chen (Paderborn University)
+- Dr. Lorik Dumani (Trier University)
+- Philipp Heinisch (Bielefeld University)
+- Mirko Lenz (Trier University)
+- Prof. Dr. Achim Rettinger (Trier University)
+- Jordan Robinson (University of Liverpool)
+- Premtim Sahitaj (Trier University)
+- Prof. Dr. Lutz Schröder (Friedrich-Alexander-Universität Erlangen-Nürnberg)
+- Prof. Dr. Adrian Ulges (RheinMain University of Applied Sciences)

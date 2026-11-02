@@ -1,0 +1,83 @@
+---
+interface Fact {
+  value: string;
+  detail?: string;
+  href?: string;
+}
+
+interface Props {
+  date: Fact;
+  location: Fact;
+  conference: Fact;
+  proceedings: Fact;
+}
+
+const { date, location, conference, proceedings } = Astro.props;
+
+const facts = [
+  { label: "Date", ...date },
+  { label: "Location", ...location },
+  { label: "Co-located with", ...conference },
+  { label: "Proceedings", ...proceedings },
+];
+---
+
+<dl class="not-content">
+  {
+    facts.map(({ label, value, detail, href }) => (
+      <div>
+        <dt>{label}</dt>
+        <dd>{href ? <a href={href}>{value}</a> : value}</dd>
+        {detail && <dd class="detail">{detail}</dd>}
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  dl {
+    border: 1px solid var(--sl-color-gray-5);
+    border-radius: 0.75rem;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    overflow: hidden;
+  }
+
+  div {
+    box-shadow:
+      1px 0 var(--sl-color-gray-5),
+      0 1px var(--sl-color-gray-5);
+    padding: 0.75rem 1rem;
+  }
+
+  @media (min-width: 50rem) {
+    dl {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  dt {
+    color: var(--sl-color-text-accent);
+    font-size: var(--sl-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  dd {
+    color: var(--sl-color-white);
+    font-weight: 600;
+    margin-top: 0.25rem;
+  }
+
+  .detail {
+    color: var(--sl-color-gray-3);
+    font-size: var(--sl-text-sm);
+    font-weight: normal;
+    margin-top: 0;
+  }
+
+  a {
+    color: var(--sl-color-text-accent);
+  }
+</style>

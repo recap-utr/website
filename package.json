@@ -4,48 +4,22 @@
   "private": true,
   "description": "Website of the ReCAP project at Trier University",
   "author": "Mirko Lenz",
-  "keywords": [
-    "gatsby"
-  ],
+  "type": "module",
   "scripts": {
-    "develop": "gatsby develop",
-    "start": "gatsby develop",
-    "build": "gatsby build",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "typecheck": "tsc --noEmit"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
   },
   "dependencies": {
-    "@chakra-ui/gatsby-plugin": "^3.1.3",
-    "@chakra-ui/react": "^2.8.2",
-    "@citation-js/core": "^0.7.14",
-    "@citation-js/plugin-bibtex": "^0.7.16",
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.0",
-    "@fortawesome/fontawesome-svg-core": "^6.7.1",
-    "@fortawesome/free-brands-svg-icons": "^6.7.1",
-    "@fortawesome/free-solid-svg-icons": "^6.7.1",
-    "@fortawesome/react-fontawesome": "^0.2.2",
-    "framer-motion": "^11.13.5",
-    "gatsby": "^5.14.0",
-    "gatsby-plugin-image": "^3.14.0",
-    "gatsby-plugin-manifest": "^5.14.0",
-    "gatsby-plugin-sharp": "^5.14.0",
-    "gatsby-plugin-sitemap": "^6.14.0",
-    "gatsby-source-filesystem": "^5.14.0",
-    "gatsby-transformer-remark": "^6.14.0",
-    "gatsby-transformer-sharp": "^5.14.0",
-    "gatsby-transformer-yaml": "^5.14.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "rehype-react": "^7.2.0",
-    "unified": "^10.1.2"
+    "@astrojs/starlight": "^0.42",
+    "astro": "^7",
+    "bibliojson": "^4"
   },
   "devDependencies": {
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.0.1",
-    "@types/react-dom": "^19.0.2",
-    "sharp": "^0.33.5",
-    "typescript": "^5.7.2"
+    "@astrojs/check": "^0.9",
+    "@types/node": "^26",
+    "typescript": "^6",
+    "vite": "^8"
   }
 }

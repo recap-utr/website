@@ -31,8 +31,6 @@ Mirko Lenz\
 Universität Trier\
 E-Mail: <lenz@uni-trier.de>
 
-<!-- ## Bildnachweise -->
-
 ## Haftung / Disclaimer
 
 Die Universität Trier versucht, die Richtigkeit und Aktualität der auf dieser Internetpräsenz bereitgestellten Informationen zu gewährleisten. Trotzdem können Fehler und Unklarheiten nicht vollständig ausgeschlossen werden. Die Universität Trier übernimmt daher keine Gewähr für die Aktualität, Richtigkeit, Vollständigkeit oder Qualität der veröffentlichten Informationen.
